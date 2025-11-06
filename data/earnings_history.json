@@ -1,0 +1,352 @@
+[
+  {
+    "timestamp": "2025-11-06T15:22:16.216472",
+    "platform": "taskpay",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:22:19.797354",
+    "platform": "yandex_toloka",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:22:23.784089",
+    "platform": "twocaptcha",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:22:28.136697",
+    "platform": "vktarget",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:22:38.851874",
+    "platform": "taskpay",
+    "amount": 120.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:32:41.443166",
+    "platform": "taskpay",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:32:45.417419",
+    "platform": "yandex_toloka",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:32:49.255946",
+    "platform": "twocaptcha",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:32:52.704695",
+    "platform": "vktarget",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:33:07.162789",
+    "platform": "taskpay",
+    "amount": 120.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:43:11.645687",
+    "platform": "taskpay",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:43:15.913950",
+    "platform": "yandex_toloka",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:43:18.669078",
+    "platform": "twocaptcha",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:43:20.857783",
+    "platform": "vktarget",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:43:31.163797",
+    "platform": "taskpay",
+    "amount": 120.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:49:38.924827",
+    "platform": "taskpay",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:49:43.051241",
+    "platform": "yandex_toloka",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:49:48.227665",
+    "platform": "twocaptcha",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:49:52.407972",
+    "platform": "vktarget",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:50:04.966707",
+    "platform": "taskpay",
+    "amount": 120.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:55:04.630450",
+    "platform": "taskpay",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:55:08.237439",
+    "platform": "yandex_toloka",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:55:12.603119",
+    "platform": "twocaptcha",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:55:17.062290",
+    "platform": "vktarget",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:55:29.182633",
+    "platform": "taskpay",
+    "amount": 120.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:57:44.320204",
+    "platform": "taskpay",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:57:48.628204",
+    "platform": "yandex_toloka",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:57:53.313254",
+    "platform": "twocaptcha",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:57:59.058459",
+    "platform": "vktarget",
+    "amount": 15.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T15:58:12.725385",
+    "platform": "taskpay",
+    "amount": 120.0,
+    "hour": 15,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:00:26.471474",
+    "platform": "taskpay",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:00:31.970572",
+    "platform": "yandex_toloka",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:00:35.716144",
+    "platform": "twocaptcha",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:00:39.447201",
+    "platform": "vktarget",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:00:54.900330",
+    "platform": "taskpay",
+    "amount": 120.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:10:18.413506",
+    "platform": "taskpay",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:10:22.083117",
+    "platform": "yandex_toloka",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:10:26.812686",
+    "platform": "twocaptcha",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:10:30.572659",
+    "platform": "vktarget",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:10:43.170727",
+    "platform": "taskpay",
+    "amount": 120.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:12:36.546010",
+    "platform": "taskpay",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:12:40.279452",
+    "platform": "yandex_toloka",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:12:43.690311",
+    "platform": "twocaptcha",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:12:47.660335",
+    "platform": "vktarget",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:12:59.067980",
+    "platform": "taskpay",
+    "amount": 120.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:13:31.333436",
+    "platform": "taskpay",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:13:35.143335",
+    "platform": "yandex_toloka",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:13:39.123125",
+    "platform": "twocaptcha",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:13:43.965116",
+    "platform": "vktarget",
+    "amount": 15.0,
+    "hour": 16,
+    "day_of_week": 3
+  },
+  {
+    "timestamp": "2025-11-06T16:13:55.075580",
+    "platform": "taskpay",
+    "amount": 120.0,
+    "hour": 16,
+    "day_of_week": 3
+  }
+]

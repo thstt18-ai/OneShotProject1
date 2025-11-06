@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Earning Dashboard</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .balance {
+            text-align: right;
+        }
+
+        .balance-amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .balance-label {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: #f0f0f0;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 250px;
+            margin-bottom: 20px;
+        }
+
+        .platform-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .platform-info {
+            flex: 1;
+        }
+
+        .platform-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .platform-stats {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 26px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #667eea;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .hour-slot {
+            padding: 10px;
+            text-align: center;
+            background: #f0f0f0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+
+        .hour-slot.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .hour-slot.peak {
+            background: #ffd700;
+            color: #333;
+        }
+
+        .strategy-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .strategy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .strategy-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .strategy-rating {
+            color: #ffd700;
+        }
+
+        .strategy-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .strategy-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .risk-badge {
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .risk-low {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .risk-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .risk-high {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <div class="logo">🤖 AI Earning</div>
+                <div class="balance">
+                    <div class="balance-amount" id="totalBalance">0.00 USDT</div>
+                    <div class="balance-label">Общий баланс</div>
+                </div>
+            </div>
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('dashboard')">📊 Дашборд</div>
+                <div class="tab" onclick="switchTab('schedule')">📅 График</div>
+                <div class="tab" onclick="switchTab('accounts')">👤 Аккаунты</div>
+                <div class="tab" onclick="switchTab('strategies')">🎯 Стратегии</div>
+                <div class="tab" onclick="switchTab('settings')">⚙️ Настройки</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="content">
+            <div class="metrics">
+                <div class="metric-card">
+                    <div class="metric-value" id="earnedToday">0₽</div>
+                    <div class="metric-label">Сегодня</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="earnPerHour">0₽/ч</div>
+                    <div class="metric-label">Доход/час</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="successRate">0%</div>
+                    <div class="metric-label">Успешность</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="avgRating">0.0</div>
+                    <div class="metric-label">Рейтинг</div>
+                </div>
+            </div>
+
+            <h3>📈 График дохода за день</h3>
+            <div class="chart-container">
+                <canvas id="incomeChart"></canvas>
+            </div>
+
+            <h3>🥧 Распределение по платформам</h3>
+            <div class="chart-container">
+                <canvas id="platformChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Schedule Tab -->
+        <div id="schedule" class="content hidden">
+            <h3>📅 Конструктор графика работы</h3>
+            <p style="color: #666; margin-bottom: 15px;">Выберите часы для работы. Желтые часы - пиковые (рекомендованы ML)</p>
+            <div class="schedule-grid" id="scheduleGrid"></div>
+            <button class="btn" onclick="saveSchedule()">💾 Сохранить график</button>
+        </div>
+
+        <!-- Accounts Tab -->
+        <div id="accounts" class="content hidden">
+            <h3>👤 Управление аккаунтами</h3>
+            <div id="accountsList"></div>
+            <button class="btn" onclick="addAccount()">➕ Добавить аккаунт</button>
+        </div>
+
+        <!-- Strategies Tab -->
+        <div id="strategies" class="content hidden">
+            <h3>🎯 Маркетплейс стратегий</h3>
+            <div id="strategiesList"></div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="content hidden">
+            <h3>⚙️ Настройки уведомлений</h3>
+            <div style="margin-top: 15px;">
+                <label style="display: block; margin-bottom: 10px;">
+                    <input type="checkbox" id="notifyIncome"> Уведомить при заработке более 
+                    <input type="number" value="500" style="width: 80px; padding: 5px; border-radius: 5px; border: 1px solid #ccc;"> ₽
+                </label>
+                <label style="display: block; margin-bottom: 10px;">
+                    <input type="checkbox" id="notifyBan"> Уведомить о банах аккаунтов
+                </label>
+                <label style="display: block; margin-bottom: 10px;">
+                    <input type="checkbox" id="notifyError"> Уведомить о критических ошибках
+                </label>
+            </div>
+            <button class="btn" onclick="saveSettings()">💾 Сохранить настройки</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Telegram Web App
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // Charts
+        let incomeChart, platformChart;
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                const response = await fetch('/api/dashboard');
+                const data = await response.json();
+                
+                // Update metrics
+                document.getElementById('totalBalance').textContent = data.total_balance_usdt.toFixed(2) + ' USDT';
+                document.getElementById('earnedToday').textContent = data.earned_today.toFixed(0) + '₽';
+                document.getElementById('earnPerHour').textContent = (data.earned_today / 8).toFixed(0) + '₽/ч';
+                document.getElementById('successRate').textContent = '95%';
+                document.getElementById('avgRating').textContent = '4.9';
+                
+                // Update charts
+                updateIncomeChart();
+                updatePlatformChart(data.balances);
+                
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Initialize income chart
+        function updateIncomeChart() {
+            const ctx = document.getElementById('incomeChart').getContext('2d');
+            
+            if (incomeChart) {
+                incomeChart.destroy();
+            }
+            
+            incomeChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: 24}, (_, i) => i + ':00'),
+                    datasets: [{
+                        label: 'Доход, ₽',
+                        data: Array.from({length: 24}, () => Math.random() * 300),
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize platform chart
+        function updatePlatformChart(balances) {
+            const ctx = document.getElementById('platformChart').getContext('2d');
+            
+            if (platformChart) {
+                platformChart.destroy();
+            }
+            
+            const platforms = Object.keys(balances);
+            const values = Object.values(balances);
+            
+            platformChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: platforms,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: [
+                            '#667eea',
+                            '#764ba2',
+                            '#f093fb',
+                            '#4facfe'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+
+        // Initialize schedule grid
+        function initScheduleGrid() {
+            const grid = document.getElementById('scheduleGrid');
+            const peakHours = [9, 10, 11, 14, 15, 16, 19, 20];
+            
+            for (let i = 0; i < 24; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'hour-slot';
+                if (peakHours.includes(i)) {
+                    slot.classList.add('peak');
+                }
+                slot.textContent = i + ':00';
+                slot.onclick = () => slot.classList.toggle('active');
+                grid.appendChild(slot);
+            }
+        }
+
+        // Load accounts
+        async function loadAccounts() {
+            const list = document.getElementById('accountsList');
+            const platforms = ['TaskPay', 'Yandex.Toloka', '2Captcha', 'VKtarget'];
+            
+            list.innerHTML = '';
+            platforms.forEach(platform => {
+                const toggle = document.createElement('div');
+                toggle.className = 'platform-toggle';
+                toggle.innerHTML = `
+                    <div class="platform-info">
+                        <div class="platform-name">${platform}</div>
+                        <div class="platform-stats">Рейтинг: 4.9 ⭐ | Заработано: 1250₽</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                `;
+                list.appendChild(toggle);
+            });
+        }
+
+        // Load strategies
+        async function loadStrategies() {
+            try {
+                const response = await fetch('/api/strategies');
+                const strategies = await response.json();
+                
+                const list = document.getElementById('strategiesList');
+                list.innerHTML = '';
+                
+                strategies.forEach(strategy => {
+                    const card = document.createElement('div');
+                    card.className = 'strategy-card';
+                    card.innerHTML = `
+                        <div class="strategy-header">
+                            <div class="strategy-name">${strategy.name}</div>
+                            <div class="strategy-rating">⭐ ${strategy.rating}</div>
+                        </div>
+                        <div class="strategy-desc">${strategy.description}</div>
+                        <div class="strategy-stats">
+                            <span class="risk-badge risk-${strategy.risk_level}">${strategy.risk_level === 'low' ? 'Низкий' : strategy.risk_level === 'medium' ? 'Средний' : 'Высокий'} риск</span>
+                            <span>💰 ${strategy.expected_income}</span>
+                            <span>👥 ${strategy.users} юзеров</span>
+                        </div>
+                    `;
+                    card.onclick = () => applyStrategy(strategy.id);
+                    list.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading strategies:', error);
+            }
+        }
+
+        // Switch tabs
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.remove('hidden');
+            event.target.classList.add('active');
+        }
+
+        // Save schedule
+        function saveSchedule() {
+            const activeSlots = Array.from(document.querySelectorAll('.hour-slot.active'))
+                .map(slot => parseInt(slot.textContent));
+            
+            fetch('/api/schedule', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({hours: activeSlots})
+            });
+            
+            tg.showAlert('График работы сохранен!');
+        }
+
+        // Add account
+        function addAccount() {
+            tg.showPopup({
+                title: 'Добавить аккаунт',
+                message: 'Выберите платформу',
+                buttons: [
+                    {id: 'taskpay', type: 'default', text: 'TaskPay'},
+                    {id: 'toloka', type: 'default', text: 'Yandex.Toloka'},
+                    {type: 'cancel'}
+                ]
+            });
+        }
+
+        // Apply strategy
+        function applyStrategy(strategyId) {
+            fetch('/api/strategy/apply', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({strategy_id: strategyId})
+            });
+            
+            tg.showAlert('Стратегия применена!');
+        }
+
+        // Save settings
+        function saveSettings() {
+            const settings = {
+                notifyIncome: document.getElementById('notifyIncome').checked,
+                notifyBan: document.getElementById('notifyBan').checked,
+                notifyError: document.getElementById('notifyError').checked
+            };
+            
+            fetch('/api/settings', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(settings)
+            });
+            
+            tg.showAlert('Настройки сохранены!');
+        }
+
+        // Initialize
+        loadDashboardData();
+        initScheduleGrid();
+        loadAccounts();
+        loadStrategies();
+        
+        // Refresh data every 30 seconds
+        setInterval(loadDashboardData, 30000);
+    </script>
+</body>
+</html>

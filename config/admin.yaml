@@ -1,0 +1,39 @@
+# Конфигурация админ-панели Telegram Bot v6.0
+
+admin:
+  # ID администратора Telegram (замените на свой)
+  admin_id: 123456789
+  
+  # PIN-код для подтверждения критических операций
+  pin_code: "1234"
+  
+  # Максимальное количество неудачных попыток ввода PIN
+  max_pin_attempts: 3
+  
+  # Время блокировки после неудачных попыток (в минутах)
+  lockout_duration_minutes: 60
+  
+  # Уведомления админу
+  notifications:
+    startup: true
+    shutdown: true
+    errors: true
+    withdrawals: true
+    bans: true
+    high_earnings: true
+
+# Права доступа
+permissions:
+  start_stop_system: true
+  ml_retrain: true
+  add_accounts: true
+  check_bans: true
+  export_logs: true
+  change_settings: true
+  emergency_mode: true
+
+# Безопасность
+security:
+  require_pin_for_critical: true
+  log_all_admin_actions: true
+  two_factor_enabled: false
